@@ -7,6 +7,7 @@ type IssueRowProps = {
   read: boolean;
   isCurrent: boolean;
   onReadChange: (read: boolean) => void;
+  onMarkThrough: () => void;
   onBookmark: () => void;
 };
 
@@ -16,6 +17,7 @@ export function IssueRow({
   read,
   isCurrent,
   onReadChange,
+  onMarkThrough,
   onBookmark,
 }: IssueRowProps) {
   const { index, marker } = issue;
@@ -28,7 +30,20 @@ export function IssueRow({
         <input
           type="checkbox"
           checked={read}
-          onChange={(event) => onReadChange(event.target.checked)}
+          title="Shift+Ctrl-click or Shift+Command-click to mark this and all earlier issues in this era as read"
+          onChange={(event) => {
+            // React derives checkbox changes from the native click event.
+            const click = event.nativeEvent;
+            if (
+              click instanceof MouseEvent &&
+              click.shiftKey &&
+              (click.ctrlKey || click.metaKey)
+            ) {
+              onMarkThrough();
+            } else {
+              onReadChange(event.target.checked);
+            }
+          }}
         />
         <b>{marker.title}</b>
       </label>

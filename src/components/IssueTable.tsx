@@ -25,6 +25,11 @@ export function IssueTable({
   const currentKey = keyOf(current);
   const { issues, page, lastPage } = getIssuePage(era.list, checked, view);
 
+  function markThrough(index: number) {
+    const keys = era.list.slice(0, index + 1).map((issue) => issue.key);
+    onMark(keys, true);
+  }
+
   return (
     <>
       <div className="tools">
@@ -60,6 +65,7 @@ export function IssueTable({
             read={!!checked[issue.key]}
             isCurrent={issue.key === currentKey}
             onReadChange={(read) => onMark([issue.key], read)}
+            onMarkThrough={() => markThrough(issue.index)}
             onBookmark={() => onBookmark(issue.marker)}
           />
         ))}

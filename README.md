@@ -11,7 +11,9 @@ Use the local URL Vite prints. Run npm run build to type-check and build dist, t
 
 Export a JSON backup from the old HTML tracker, then use Import here. Matching issue lists are replaced and checks are merged. Export first if you want a rollback. Each browser and origin stores its own data. Browser handling of file URLs varies. Keep regular JSON backups.
 
-Use the bookmark icon to change your current issue independently of checkmarks. The era menu lets you paste a replacement list with one reading entry per line. Bulk actions affect the entire era, including filtered-out entries.
+Hold **Shift+Ctrl** (Windows/Linux) or **Shift+Command** (Mac) and click a checkbox to mark that issue and every earlier issue in the current era as read. This includes earlier pages and issues hidden by filters.
+
+Use the bookmark icon to change your current issue independently of checkmarks. The era menu lets you paste a replacement list with one reading entry per line. Bulk actions in that menu affect the entire era, including filtered-out entries.
 
 ## Data
 
