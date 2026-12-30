@@ -17,4 +17,10 @@ Use the bookmark icon to change your current issue independently of checkmarks. 
 
 src/catalog.json contains a static snapshot derived from [The Ultimate X-Men Reading Order](https://ultimatexmenreadingorder.com/) and the original tracker. Era 13 retains its original keys. The collection includes interludes and the Ultimate universe. Repeated issues and page splits count as separate entries. Era 30 awaits a list. Parsing may omit special entries or reading notes. Follow Reading order for the original annotations. Find comic opens a web search limited to Marvel's catalog. Internet access is needed for those external links.
 
-src/model.ts handles backups and entry identities. src/main.tsx contains the React UI. src/style.css handles responsive layouts.
+## Source layout
+
+- `src/main.tsx` loads the styles and mounts `App`.
+- `src/App.tsx` owns shared tracker state, persistence, and navigation.
+- `src/containers/` assembles the sidebar and main reading view from the UI in `src/components/`.
+- `src/issueTable.ts` handles filtering, pagination, and locating the bookmarked page.
+- `src/model.ts` handles backups and entry identities. `src/style.css` handles responsive layouts.

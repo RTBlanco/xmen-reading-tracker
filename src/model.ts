@@ -1,6 +1,11 @@
 import data from "./catalog.json";
 export const eras = data.eras;
+export const eraLabel = (id: string) =>
+  id === "U" ? "Ultimate" : id.startsWith("I") ? "Interlude" : "Era " + id;
+
 export type Marker = { id: string; title: string; occ: number };
+export type Issue = ReturnType<typeof rows>[number];
+export type EraStats = (typeof eras)[number] & { list: Issue[]; read: number };
 export type Tracker = {
   books: Record<string, string[]>;
   checked: Record<string, boolean>;
